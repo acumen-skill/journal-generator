@@ -1,0 +1,4 @@
+interface:
+  display_name: "照片手账生成器"
+  short_description: "自动识图并用用户语言生成双版式杂志风手账"
+  default_prompt: "使用 $journal-generator 识别我提供的照片，自动用我的语言生成有文学感的文案并排成手账图片。"

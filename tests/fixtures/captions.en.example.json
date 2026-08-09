@@ -1,0 +1,28 @@
+{
+  "header": "A SMALL JOURNAL",
+  "title": "Color, Held Still",
+  "subtitle": "A SMALL JOURNAL",
+  "date": "2026.08.09",
+  "vol": "VOL.01",
+  "footer": "— TO BE CONTINUED —",
+  "photos": [
+    {
+      "file": "01-red.jpg",
+      "title": "A Warm Pause",
+      "body": ["A block of red settles on the page, giving the first frame a clear and quiet edge."],
+      "tag": "#ColorStudy"
+    },
+    {
+      "file": "02-green.jpg",
+      "title": "Room to Breathe",
+      "body": ["Green opens gently across the frame, leaving enough space for both image and thought."],
+      "tag": "#SyntheticArt"
+    },
+    {
+      "file": "03-blue.jpg",
+      "title": "The Closing Blue",
+      "body": ["The final shade gathers the page together and lets the small sequence come to rest."],
+      "tag": "#OfflineTest"
+    }
+  ]
+}
