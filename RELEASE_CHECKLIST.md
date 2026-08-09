@@ -39,6 +39,8 @@ Use this checklist before every public GitHub release. All commands run locally 
 
 ## Documentation
 
+- [ ] Confirm GitHub displays the English `README.md` by default and that it links to `README.zh-CN.md`.
+- [ ] Confirm the English and Simplified Chinese READMEs link to each other.
 - [ ] Confirm README installation paths match current Codex and Claude Code conventions.
 - [ ] Confirm README explains that the Agent performs image understanding and copywriting while Python performs layout only.
 - [ ] Confirm README documents both layouts, both ratios, `--config`, optional HEIC support, and font fallback.

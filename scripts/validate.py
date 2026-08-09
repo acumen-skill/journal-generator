@@ -53,6 +53,7 @@ def parse_frontmatter(path: Path, report: Report) -> dict[str, str]:
 def validate_structure(report: Report) -> None:
     required = (
         REPO_ROOT / "README.md",
+        REPO_ROOT / "README.zh-CN.md",
         REPO_ROOT / "RELEASE_CHECKLIST.md",
         REPO_ROOT / "LICENSE",
         REPO_ROOT / "requirements.txt",

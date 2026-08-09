@@ -1,66 +1,50 @@
 # Journal Generator
 
-一个可手动安装到 Codex、Claude Code 和其他 Agent Skills 兼容工具的照片手账 Skill。Agent 会识别照片内容，自动生成有克制文学感的标题、描述和标签，再输出 3:4 或 9:16 PNG。
+English | [简体中文](README.zh-CN.md)
 
-支持两种版式：
+An Agent Skill that turns a set of photos into a polished visual journal. It works with Codex, Claude Code, and other Agent Skills-compatible tools. The Agent understands the images, writes restrained literary captions, and renders a 3:4 or 9:16 PNG.
 
-- `S`：左右交替的 S 形照片流，适合旅行、日常和叙事手账。
-- `checklist`：双列清单卡，适合好物、攻略和“N 个细节”。
+Two layouts are included:
 
-## 效果预览
+- `S`: an alternating S-shaped photo flow for travel, daily-life, and narrative journals.
+- `checklist`: a two-column card layout for collections, recommendations, guides, and numbered details.
 
-以下两张图片使用同一组照片和英文文案，直观展示两种版式的区别：
+## Preview
+
+The same coffee-and-cat photo set and English copy are used below to show the difference between the layouts:
 
 | S-shaped narrative | Checklist cards |
 | --- | --- |
 | ![S-shaped English coffee and cat journal](previews/journal-s-preview-en.png) | ![English checklist coffee and cat journal](previews/journal-checklist-preview-en.png) |
 
-## 环境要求
+## Requirements
 
-- Python 3.9 或更高版本
-- Pillow 10 或更高版本
-- 可选：`pillow-heif`，用于读取 HEIC/HEIF
+- Python 3.9 or later
+- Pillow 10 or later
+- Optional: `pillow-heif` for HEIC/HEIF input
 
-安装 Python 依赖：
+Install the Python dependencies:
 
 ```bash
 python3 -m pip install -r requirements.txt
 ```
 
-只复制 Skill 目录后，也可以从 Skill 自带的依赖文件安装：
+If you copy only the Skill directory, install from its bundled requirements file instead:
 
 ```bash
 python3 -m pip install -r "<installed-skill>/requirements.txt"
 ```
 
-## 手动安装
+## Manual installation
 
-将 `skills/journal-generator` 整个目录复制到对应位置：
+Copy the entire `skills/journal-generator` directory to the appropriate location:
 
-- Codex 个人级：`~/.agents/skills/journal-generator`
-- Codex 项目级：`<project>/.agents/skills/journal-generator`
-- Claude Code 个人级：`~/.claude/skills/journal-generator`
-- Claude Code 项目级：`<project>/.claude/skills/journal-generator`
+- Codex, user-level: `~/.agents/skills/journal-generator`
+- Codex, project-level: `<project>/.agents/skills/journal-generator`
+- Claude Code, user-level: `~/.claude/skills/journal-generator`
+- Claude Code, project-level: `<project>/.claude/skills/journal-generator`
 
-也可以不安装 Skill，直接运行脚本：
-
-```bash
-python3 skills/journal-generator/scripts/gen_journal.py \
-  --dir "<your-image-directory>" \
-  --layout S
-```
-
-图片识别和自动文案由运行 Skill 的 Agent 完成。Python 脚本只负责确定性的排版，不会连接外部视觉或文案服务；直接运行脚本时，可使用已有的 `captions.json`，或通过 `--config <path>` 指定 Agent 生成的 JSON 配置。
-
-## 文案语言
-
-Skill 会自动跟随用户语言：用户明确指定语言时优先使用该语言，否则使用当前请求的主要语言；请求语言不明确时跟随本次对话的主要语言。英文请求会生成自然英文标题、描述和标签，不会把中文句式逐字翻译。只有用户明确要求时才生成双语文案。
-
-直接运行 Python 脚本时不会自动翻译，脚本会原样排版文案配置中的语言。
-
-## 选择版式
-
-生成 S 形版：
+You can also run the renderer without installing the Skill:
 
 ```bash
 python3 skills/journal-generator/scripts/gen_journal.py \
@@ -68,7 +52,27 @@ python3 skills/journal-generator/scripts/gen_journal.py \
   --layout S
 ```
 
-生成清单卡版：
+When used as a Skill, the Agent performs image understanding and copywriting. The Python script only handles deterministic layout and does not connect to an external vision or writing service. When running the script directly, use an existing `captions.json` or pass an Agent-generated JSON file with `--config <path>`.
+
+## Caption language
+
+The Skill automatically follows the user's language. An explicitly requested language takes priority; otherwise it uses the primary language of the current request, then the primary language of the conversation if the request is ambiguous.
+
+English requests produce natural English titles, descriptions, and tags rather than literal translations of Chinese phrasing. Bilingual copy is generated only when explicitly requested.
+
+The Python renderer does not translate text. It lays out the captions exactly as provided in the configuration.
+
+## Choose a layout
+
+Generate the S-shaped layout:
+
+```bash
+python3 skills/journal-generator/scripts/gen_journal.py \
+  --dir "<your-image-directory>" \
+  --layout S
+```
+
+Generate the checklist layout:
 
 ```bash
 python3 skills/journal-generator/scripts/gen_journal.py \
@@ -76,36 +80,36 @@ python3 skills/journal-generator/scripts/gen_journal.py \
   --layout checklist
 ```
 
-还可以在文案配置顶层加入 `"layout": "S"` 或 `"layout": "checklist"`。命令行参数优先；均未指定时默认使用 `S`。
+You can also set `"layout": "S"` or `"layout": "checklist"` at the top level of the caption configuration. The command-line option takes priority. If neither is provided, the default is `S`.
 
-## 自动文案与 captions.json
+## Automatic copywriting and captions.json
 
-通过 Skill 使用时，Agent 默认逐张识别图片，自动生成整组刊头、单张标题、描述和标签。自动配置写入临时目录，不会修改用户素材；如果素材目录已有 `captions.json`，则优先保留其中的用户文案并补齐缺失内容。
+When the Skill is used, the Agent examines every image and creates a header, title, subtitle, per-photo captions, and tags for the complete set. The generated configuration is written to a temporary directory and does not modify the user's source material. If the source directory already contains `captions.json`, the Agent preserves its user-written copy and fills only missing fields.
 
-也可以在照片目录中自行创建 `captions.json`：
+You can also create `captions.json` inside the photo directory yourself:
 
 ```json
 {
-  "header": "我的照片手账",
-  "title": "海边的一天",
-  "subtitle": "A DAY BY THE SEA",
+  "header": "A Small Photo Journal",
+  "title": "Before the Coffee Cools",
+  "subtitle": "COFFEE, SUNLIGHT, AND A QUIET CAT",
   "date": "2026.08.05",
   "vol": "VOL.01",
-  "footer": "— 未完待续 —",
+  "footer": "— TO BE CONTINUED —",
   "layout": "S",
   "photos": [
     {
       "file": "01.jpg",
       "angle": 1.5,
-      "title": "清晨的风",
-      "body": ["海风很轻。", "今天适合慢慢走。"],
-      "tag": "#旅行手账"
+      "title": "Morning Light",
+      "body": ["Coffee warms the table.", "The day begins without hurry."],
+      "tag": "#dailyjournal"
     }
   ]
 }
 ```
 
-直接运行脚本且不提供文案配置时，脚本按文件名排序照片并使用占位文案。要读取其他位置的配置：
+When the renderer is run without a caption configuration, it sorts photos by filename and uses placeholder copy. To load a configuration from another location:
 
 ```bash
 python3 skills/journal-generator/scripts/gen_journal.py \
@@ -114,9 +118,9 @@ python3 skills/journal-generator/scripts/gen_journal.py \
   --layout S
 ```
 
-## 字体
+## Fonts
 
-脚本会自动探测常见中文字体。如果输出出现缺字，可让用户提供字体路径：
+The script automatically looks for common CJK fonts. If characters are missing from the output, provide font paths explicitly:
 
 ```bash
 python3 skills/journal-generator/scripts/gen_journal.py \
@@ -125,17 +129,17 @@ python3 skills/journal-generator/scripts/gen_journal.py \
   --font-serif "<path-to-a-cjk-serif-font>"
 ```
 
-仓库不包含或复制任何操作系统专有字体。
+The repository does not include or copy proprietary operating-system fonts.
 
-## 隐私说明
+## Privacy
 
-仓库不包含开发者用户名、个人目录、素材路径或运行环境绝对路径。运行时只处理用户明确提供的素材目录和输出位置。`captions.json` 中的照片路径必须位于素材目录内部。
+The repository contains no developer username, personal directory, source-material path, or absolute path from its development environment. At runtime, it processes only the material directory and output location explicitly provided by the user. Photo paths in `captions.json` must remain inside the material directory.
 
-测试图片由测试代码在系统临时目录中合成，不包含用户照片。`previews/` 中的“咖啡与猫”效果图已获素材提供者授权用于本项目公开展示。
+Tests generate synthetic images in the system temporary directory and do not contain user photos. The coffee-and-cat images in `previews/` are included with the material owner's permission for public project demonstrations.
 
-## 本地质量门
+## Local quality gates
 
-发布或提交前依次运行：
+Run these commands before committing or publishing:
 
 ```bash
 python3 scripts/validate.py
@@ -143,17 +147,17 @@ python3 scripts/security_scan.py .
 python3 -m unittest discover -s tests -v
 ```
 
-- `validate.py` 检查 Skill 结构、frontmatter、Python/JSON 语法、相对链接和依赖文件一致性。
-- `security_scan.py` 离线检查本机路径、常见密钥、危险命令、联网代码、隐藏双向 Unicode 和外部符号链接。
-- 测试覆盖 S 型、清单型、3:4、9:16、中英文文案配置、临时配置和路径穿越防护。
-- GitHub Actions 在 Linux、macOS 和 Windows 上执行相同质量门。
+- `validate.py` checks the Skill structure, frontmatter, Python and JSON syntax, relative links, and dependency-file consistency.
+- `security_scan.py` performs an offline scan for local paths, common secrets, dangerous commands, network code, hidden bidirectional Unicode, and external symlinks.
+- Tests cover both layouts, 3:4 and 9:16 output, Chinese and English caption configurations, temporary configuration files, and path-traversal protection.
+- GitHub Actions runs the same quality gates on Linux, macOS, and Windows.
 
-这些工具不会安装 Skill、删除文件、创建 registry、静默联网或自动更新。完整发布步骤见 [Release Checklist](RELEASE_CHECKLIST.md)。
+These tools do not install the Skill, delete files, create a registry, silently access the network, or self-update. See the [Release Checklist](RELEASE_CHECKLIST.md) for the complete publishing process.
 
-## 当前发布范围
+## Current release scope
 
-当前按通用 Agent Skill 方式提供，适合从 GitHub 克隆后手动安装。尚未添加 Codex 或 Claude Code 的 Marketplace 插件包装。
+This repository currently distributes a portable Agent Skill for manual installation after cloning from GitHub. Codex and Claude Code marketplace packaging is not included yet.
 
-## 许可证
+## License
 
-本项目使用 [MIT License](LICENSE)。第三方字体、图片和用户提供的素材仍分别受其各自许可证或版权约束。
+This project is released under the [MIT License](LICENSE). Third-party fonts, images, and user-provided materials remain subject to their respective licenses and copyright terms.
